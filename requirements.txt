@@ -1,0 +1,108 @@
+# Core Dependencies
+# Python 3.10 or 3.11 recommended (not 3.12 - some packages not yet compatible)
+
+# Deep Learning & Model Training
+torch>=2.1.0
+transformers>=4.36.0
+peft>=0.7.0
+accelerate>=0.25.0
+bitsandbytes>=0.41.0
+# flash-attn>=2.5.0  # Commented out - requires Windows Long Path support or Linux
+# vllm>=0.2.7  # Commented out - optional optimization
+
+# Medical NLP & Domain-Specific
+# spacy>=3.7.0  # Commented out - requires C++ Build Tools
+# scispacy>=0.5.3  # Commented out - optional, install separately if needed
+# medcat>=1.9.0  # Commented out - optional medical NLP
+# biobert-pytorch>=1.0.0  # Commented out - optional medical BERT
+# Note: Install spacy separately if needed: pip install spacy -f https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.7.0/en_core_web_sm-3.7.0-py3-none-any.whl
+
+# Vector Database & RAG
+faiss-cpu>=1.7.4  # CPU version for compatibility
+# faiss-gpu>=1.7.4  # Commented out - use for GPU support
+# milvus>=2.3.0  # Commented out - optional, requires separate server
+chromadb>=0.4.20
+langchain>=0.1.0
+llama-index>=0.9.0
+
+# API & Web Framework
+fastapi>=0.108.0
+uvicorn[standard]>=0.25.0
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+python-multipart>=0.0.6
+python-jose[cryptography]>=3.3.0
+passlib[bcrypt]>=1.7.4
+
+# Data Processing
+pandas>=2.1.4
+numpy>=1.26.2
+pyarrow>=14.0.1
+polars>=0.20.0
+datasets>=2.16.0
+
+# Medical Data Standards
+pydicom>=2.4.4
+hl7>=0.4.5
+fhir.resources>=7.1.0
+# python-snomed>=0.2.0  # Package doesn't exist, removed
+# icd10-cm>=0.0.4  # Optional - install separately if needed
+
+# Database
+sqlalchemy>=2.0.23
+psycopg2-binary>=2.9.9
+pymongo>=4.6.1
+redis>=5.0.1
+
+# Security & Compliance
+cryptography>=41.0.7
+python-decouple>=3.8
+# anonymize-medical>=0.1.0  # Custom anonymization in src/data/anonymizer.py
+# hashlib-plus>=1.0.0  # Using built-in hashlib
+
+# Monitoring & Logging
+mlflow>=2.9.2
+prometheus-client>=0.19.0
+sentry-sdk>=1.39.1
+loguru>=0.7.2
+
+# Evaluation & Metrics
+scikit-learn>=1.3.2
+scipy>=1.11.4
+seaborn>=0.13.0
+matplotlib>=3.8.2
+
+# Testing
+pytest>=7.4.3
+pytest-asyncio>=0.21.1
+pytest-cov>=4.1.0
+httpx>=0.26.0
+
+# Utilities
+python-dotenv>=1.0.0
+pyyaml>=6.0.1
+click>=8.1.7
+tqdm>=4.66.1
+rich>=13.7.0
+aiofiles>=23.2.1
+
+# Deployment
+gunicorn>=21.2.0
+docker>=7.0.0
+kubernetes>=28.1.0
+
+# Model Optimization
+onnx>=1.15.0
+onnxruntime>=1.16.3
+# tensorrt>=8.6.1  # Commented out - NVIDIA only, complex installation
+# openvino>=2023.2.0  # Commented out - optional Intel optimization
+
+# Medical Imaging (Optional - for multimodal future)
+# pillow>=10.1.0
+# opencv-python>=4.9.0
+# nibabel>=5.2.0
+# SimpleITK>=2.3.1
+
+# Documentation
+mkdocs>=1.5.3
+mkdocs-material>=9.5.3

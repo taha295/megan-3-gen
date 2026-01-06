@@ -1,0 +1,108 @@
+version: '3.8'
+
+services:
+  megan-api:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile
+    container_name: megan-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../data:/app/data
+      - ../models:/app/models
+      - ../logs:/app/logs
+    environment:
+      - ENVIRONMENT=production
+      - DATABASE_URL=postgresql://megan:password@postgres:5432/megan_db
+      - MONGODB_URL=mongodb://mongodb:27017/megan_medical
+      - REDIS_URL=redis://redis:6379/0
+      - HIPAA_MODE=true
+      - GDPR_MODE=true
+    depends_on:
+      - postgres
+      - mongodb
+      - redis
+    networks:
+      - megan-network
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: megan-postgres
+    environment:
+      - POSTGRES_USER=megan
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=megan_db
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - megan-network
+    restart: unless-stopped
+
+  mongodb:
+    image: mongo:7
+    container_name: megan-mongodb
+    volumes:
+      - mongodb-data:/data/db
+    networks:
+      - megan-network
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: megan-redis
+    volumes:
+      - redis-data:/data
+    networks:
+      - megan-network
+    restart: unless-stopped
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.9.2
+    container_name: megan-mlflow
+    ports:
+      - "5000:5000"
+    command: mlflow server --host 0.0.0.0 --port 5000
+    volumes:
+      - mlflow-data:/mlflow
+    networks:
+      - megan-network
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: megan-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus-data:/prometheus
+    networks:
+      - megan-network
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: megan-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - grafana-data:/var/lib/grafana
+    networks:
+      - megan-network
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
+  mongodb-data:
+  redis-data:
+  mlflow-data:
+  prometheus-data:
+  grafana-data:
+
+networks:
+  megan-network:
+    driver: bridge
